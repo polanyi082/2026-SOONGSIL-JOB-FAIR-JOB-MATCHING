@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026학년도 숭실 잡페어 채용연계 성과관리 FLOW 대시보드</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans KR & Montserrat) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ssublue: '#004F71',      /* 숭실대학교 공식 딥 블루 */
+                        ssuteal: '#008FA8',      /* 숭실대학교 브랜드 청록색 */
+                        ssunavy: '#002A5F',      /* 숭실대 서브 다크 네이비 */
+                        ssulight: '#EAF5F8',     /* 연한 파스텔 블루 백그라운드 */
+                        ssugray: '#555555',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #008FA8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #004F71;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#F4F9FB] font-sans min-h-screen flex flex-col antialiased text-slate-800">
+
+    <!-- Header with Official Soongsil University Vector Typography & Symbol -->
+    <header class="bg-white border-b border-slate-100 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- University Branding Logo Alignment mimicking 한영혼용1_사이즈1000X208_2.jpg -->
+                <div class="flex items-center">
+                    <div class="bg-white py-1 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 100" class="h-12 w-auto" aria-label="숭실대학교 로고">
+                            <!-- Soongsil Curved Waves Symbol Part -->
+                            <path d="M 10,15 L 28,15 C 22,35 22,65 28,85 L 10,85 C 16,65 16,35 10,15 Z" fill="#004F71" />
+                            <path d="M 32,15 C 38,35 38,65 32,85 C 44,80 50,75 58,65 L 58,15 L 32,15 Z" fill="#008FA8" />
+                            <path d="M 62,15 L 88,15 C 82,35 82,65 88,85 L 62,85 C 68,65 68,35 62,15 Z" fill="#555555" opacity="0.1" />
+                            <path d="M 92,15 L 105,15 C 105,35 102,60 98,75 C 96,82 92,85 86,85 L 75,85 C 80,75 88,60 92,15 Z" fill="#004F71" />
+                            <path d="M 110,15 L 125,15 L 125,85 L 110,85 Z" fill="#008FA8" />
+                            
+                            <!-- Soongsil University Korean/English Typography -->
+                            <text x="145" y="48" font-family="'Noto Sans KR', sans-serif" font-weight="900" font-size="34" fill="#333333" letter-spacing="-1">숭실대학교</text>
+                            <text x="145" y="78" font-family="'Montserrat', sans-serif" font-weight="800" font-size="18" fill="#008FA8" letter-spacing="0.5">Soongsil University</text>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Slogan Subtitle Section -->
+                <div class="hidden lg:flex items-center space-x-2 text-xs text-slate-500 font-medium">
+                    <i class="fa-solid fa-graduation-cap text-ssuteal text-sm"></i>
+                    <span>2026학년도 대학일자리플러스사업단 진로취업팀</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Body Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Dashboard Intro / KPI Header -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-8 mb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="space-y-2">
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#EAF5F8] text-ssublue font-bold text-xs px-2.5 py-1 rounded-md border border-[#C5E2EC]">대학일자리플러스사업단</span>
+                    <span class="bg-amber-50 text-amber-700 font-extrabold text-xs px-2.5 py-1 rounded-md border border-amber-200"># e-STAMP 연계제도</span>
+                </div>
+                <h2 class="text-2xl font-black text-slate-800">숭실 잡페어 [Job Fair] 채용연계 성과관리 FLOW</h2>
+                <p class="text-sm text-slate-500 max-w-3xl leading-relaxed">
+                    본교 재학생, 졸업예정자 및 지역 청년 구직자를 대상으로 60개사 우수 기업들과 실시간 매칭을 중개하며, 사전 신청 단계부터 최종 입사 통보까지의 채용 성과 퍼널을 체계적으로 추적 관리합니다.
+                </p>
+            </div>
+            <!-- Target Metric Indicator -->
+            <div class="bg-gradient-to-br from-[#004F71] to-[#002A5F] rounded-2xl p-5 text-white shadow-md shrink-0 w-full lg:w-auto lg:min-w-[220px] text-center border-b-4 border-ssuteal">
+                <span class="text-xs text-blue-200 block font-bold uppercase tracking-wider font-montserrat">Target Recruitment</span>
+                <span class="text-2xl font-black text-white mt-1 block">최종 채용연계 10명 이상</span>
+                <span class="text-[10px] text-teal-300 block mt-1.5 font-medium bg-black/20 py-1 px-2 rounded-md">SSU-PATH **점 자동 전산 부여</span>
+            </div>
+        </div>
+
+        <!-- Tab Navigation Controls -->
+        <div class="flex border-b border-slate-200 mb-8 space-x-2 overflow-x-auto">
+            <button onclick="switchTab('tab-process')" id="btn-tab-process" class="tab-btn px-6 py-3.5 text-sm font-black text-ssublue border-b-2 border-ssublue flex items-center space-x-2.5 whitespace-nowrap transition-all">
+                <i class="fa-solid fa-network-wired"></i>
+                <span>1. 채용연계 지원 프로세스 (6단계)</span>
+            </button>
+            <button onclick="switchTab('tab-funnel')" id="btn-tab-funnel" class="tab-btn px-6 py-3.5 text-sm font-bold text-slate-500 hover:text-ssublue hover:border-b-2 hover:border-slate-300 flex items-center space-x-2.5 whitespace-nowrap transition-all">
+                <i class="fa-solid fa-filter text-ssuteal animate-pulse"></i>
+                <span>2. 실시간 성과관리 퍼널 시뮬레이터</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: 6-STEP SYSTEMATIC SUPPORT PROCESS -->
+        <div id="tab-process" class="tab-content block space-y-8">
+            <!-- 6-Step Layout Grid Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+                <!-- Step 1 Card -->
+                <div onclick="selectStep(1)" id="step-card-1" class="step-card cursor-pointer bg-white border-2 border-ssublue p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 relative group">
+                    <div class="absolute -top-3 left-4 bg-ssublue text-white text-xs font-black w-6 h-6 rounded-full flex items-center justify-center shadow-md">1</div>
+                    <div class="text-ssublue font-black text-sm mt-1.5 group-hover:text-ssuteal transition-colors">채용기업 안내</div>
+                    <p class="text-[11px] text-slate-400 mt-2 line-clamp-2">참여 우수기업 60개사 상세 JD 및 근로조건 사전 공시</p>
+                    <span class="text-[9px] mt-3.5 inline-block px-2 py-0.5 bg-[#EAF5F8] text-ssublue font-extrabold rounded">D-15 ~ D-7</span>
+                </div>
+
+                <!-- Step 2 Card -->
+                <div onclick="selectStep(2)" id="step-card-2" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 relative group">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">2</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1.5 group-hover:text-ssublue transition-colors">입사서류 제출</div>
+                    <p class="text-[11px] text-slate-400 mt-2 line-clamp-2">역량 기반 공통 서류 접수 및 데이터 일원화</p>
+                    <span class="text-[9px] mt-3.5 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-bold rounded">D-7 ~ D-3</span>
+                </div>
+
+                <!-- Step 3 Card -->
+                <div onclick="selectStep(3)" id="step-card-3" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 relative group">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">3</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1.5 group-hover:text-ssublue transition-colors">서류 사전 전달</div>
+                    <p class="text-[11px] text-slate-400 mt-2 line-clamp-2">기업담당자 서류 매칭 및 현장면접 프리 스크리닝</p>
+                    <span class="text-[9px] mt-3.5 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-bold rounded">D-3 ~ D-1</span>
+                </div>
+
+                <!-- Step 4 Card -->
+                <div onclick="selectStep(4)" id="step-card-4" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 relative group">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">4</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1.5 group-hover:text-ssublue transition-colors">1차 현장 면접</div>
+                    <p class="text-[11px] text-slate-400 mt-2 line-clamp-2">박람회 오프라인 실전 면접 진행 및 결과 집계</p>
+                    <span class="text-[9px] mt-3.5 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-bold rounded">D-Day ~ D+7</span>
+                </div>
+
+                <!-- Step 5 Card -->
+                <div onclick="selectStep(5)" id="step-card-5" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 relative group">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">5</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1.5 group-hover:text-ssublue transition-colors">2차 면접 전형</div>
+                    <p class="text-[11px] text-slate-400 mt-2 line-clamp-2">개별 참가기업 심층 면접일 조율 및 사후 중개</p>
+                    <span class="text-[9px] mt-3.5 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-bold rounded">D+7 ~ D+20</span>
+                </div>
+
+                <!-- Step 6 Card -->
+                <div onclick="selectStep(6)" id="step-card-6" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 relative group">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">6</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1.5 group-hover:text-ssublue transition-colors">최종 합격 통보</div>
+                    <p class="text-[11px] text-slate-400 mt-2 line-clamp-2">선발 결과 반영, SSU-PATH 마일리지 선적립 예약 전산 반영</p>
+                    <span class="text-[9px] mt-3.5 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-bold rounded">D+20 ~ D+30</span>
+                </div>
+            </div>
+
+            <!-- Interactive Detail View Segment -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-8 transition-all duration-300">
+                <div id="step-details-content">
+                    <!-- Loaded dynamically on window init/state select -->
+                </div>
+            </div>
+
+            <!-- SSU Extra Benefits / Stamp Rules Info Bar -->
+            <div class="bg-gradient-to-r from-ssublue to-ssunavy rounded-3xl p-6 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg border border-white/10 relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/5 rounded-full pointer-events-none"></div>
+                <div class="space-y-2 text-center md:text-left relative z-10">
+                    <h3 class="text-lg font-black flex items-center justify-center md:justify-start gap-2 text-yellow-300">
+                        <i class="fa-solid fa-stamp"></i>
+                        <span>숭실대학교 SSU-PATH 마일리지 & e-STAMP 특별 수혜조건</span>
+                    </h3>
+                    <p class="text-xs text-blue-100 max-w-4xl leading-relaxed">
+                        사전 신청 완료 구직자가 박람회에 참석하여 3개 이상의 채용 부스 또는 체험관을 수료하면, 별도 청구 서류 제출 과정 없이 **종합 결과 집계 후 전산 자동 대조를 거쳐 SSU-PATH 마일리지 15점 및 e-STAMP 1개 가상 예약 건이 원스톱 자동 선적립** 완료 처리됩니다.
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl px-5 py-3 shrink-0 border border-white/20 text-center relative z-10">
+                    <span class="text-[10px] text-blue-200 font-bold block uppercase tracking-widest">Automatic Link</span>
+                    <span class="text-base font-black text-yellow-300 mt-0.5 block">SSU-PATH **점</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: PERFORMANCE FUNNEL SIMULATOR -->
+        <div id="tab-funnel" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- LEFT PANEL: Dynamic Sliders Configuration (Col 5) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-100 shadow-sm space-y-6">
+                    <div>
+                        <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-ssublue"></i>
+                            <span>퍼널 실시간 성과 수치 제어</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                            각 단계별 구직 지원자 수를 수동으로 가감해 보세요. 우측의 채용 퍼널 역삼각형 구조 및 통합 취업 성공률 결과 지표가 실시간 재계산됩니다.
+                        </p>
+                    </div>
+
+                    <!-- Config Sliders Stack -->
+                    <div class="space-y-4">
+                        <!-- Step 1 Slider -->
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 space-y-1.5">
+                            <div class="flex justify-between items-center text-xs">
+                                <label class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-ssunavy"></span>
+                                    1단계: 홍보 노출 및 공고 조회자 수
+                                </label>
+                                <span class="font-black text-slate-800" id="val-disp-1">2,000명</span>
+                            </div>
+                            <input type="range" id="input-step-1" min="1000" max="4000" value="2000" step="50" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-ssunavy">
+                        </div>
+
+                        <!-- Step 2 Slider -->
+                        <div class="bg-[#F8FAFC] p-3 rounded-2xl border border-slate-100 space-y-1.5">
+                            <div class="flex justify-between items-center text-xs">
+                                <label class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-ssuteal"></span>
+                                    2단계: 입사 지원서 제출 사전 접수자
+                                </label>
+                                <span class="font-black text-slate-800" id="val-disp-2">1,200명</span>
+                            </div>
+                            <input type="range" id="input-step-2" min="500" max="2500" value="1200" step="25" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-ssuteal">
+                        </div>
+
+                        <!-- Step 3 Slider -->
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 space-y-1.5">
+                            <div class="flex justify-between items-center text-xs">
+                                <label class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                                    3단계: 박람회 현장 1차 면접 실응시자
+                                </label>
+                                <span class="font-black text-slate-800" id="val-disp-3">800명</span>
+                            </div>
+                            <input type="range" id="input-step-3" min="300" max="1800" value="800" step="10" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+
+                        <!-- Step 4 Slider -->
+                        <div class="bg-[#F8FAFC] p-3 rounded-2xl border border-slate-100 space-y-1.5">
+                            <div class="flex justify-between items-center text-xs">
+                                <label class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                                    4단계: 1차 평가 합격자 (2차 전형 대상)
+                                </label>
+                                <span class="font-black text-slate-800" id="val-disp-4">300명</span>
+                            </div>
+                            <input type="range" id="input-step-4" min="100" max="800" value="300" step="10" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-purple-500">
+                        </div>
+
+                        <!-- Step 5 Slider -->
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 space-y-1.5">
+                            <div class="flex justify-between items-center text-xs">
+                                <label class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                    5단계: 2차 최종 심층 면접 실응시자
+                                </label>
+                                <span class="font-black text-slate-800" id="val-disp-5">150명</span>
+                            </div>
+                            <input type="range" id="input-step-5" min="50" max="500" value="150" step="5" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                        </div>
+
+                        <!-- Step 6 Slider -->
+                        <div class="bg-[#F8FAFC] p-3 rounded-2xl border border-slate-100 space-y-1.5">
+                            <div class="flex justify-between items-center text-xs">
+                                <label class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    6단계: 최종 선발 입사 합격 완료 인원
+                                </label>
+                                <span class="font-black text-slate-800" id="val-disp-6">50명</span>
+                            </div>
+                            <input type="range" id="input-step-6" min="1" max="150" value="50" step="1" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                        </div>
+                    </div>
+
+                    <!-- Reset Options -->
+                    <div class="bg-ssulight rounded-2xl p-4 border border-blue-100 space-y-2">
+                        <div class="text-xs font-bold text-ssublue flex items-center gap-1">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>실시간 매칭 제약 안내</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">
+                            각 단계는 논리적인 이탈 구조를 따라가므로 하위 프로세스의 숫자가 직전 상위 프로세스의 수치를 초과하여 입력될 수 없습니다.
+                        </p>
+                        <button onclick="resetFunnelDefault()" class="text-xs text-ssublue font-black hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                            <span>제안요청서 제안 기획값으로 기본 초기화</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL: Funnel Visualization Render (Col 7) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-1">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-black text-slate-800">박람회 채용 성과 퍼널 차트</h3>
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full shadow-sm" id="status-badge">목표 완수 (우수)</span>
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            총 관심 노출 청년 대비 각 관문 전형의 실질 이탈 통제 현황과 최종 입사 성공률 통계를 실시간으로 관찰합니다.
+                        </p>
+                    </div>
+
+                    <!-- Dynamic Funnel Bar rendering stacking structure -->
+                    <div class="my-8 space-y-2.5" id="funnel-container">
+                        <!-- Step 1 Bar -->
+                        <div class="relative flex items-center justify-between p-3.5 rounded-xl text-white font-black transition-all duration-300 shadow-md" style="background: linear-gradient(90deg, #002A5F 0%, #004F71 100%); width: 100%;" id="funnel-bar-1">
+                            <div class="flex items-center space-x-2.5 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">1</span>
+                                <span>공고 노출 관심 청년</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-1">2,000명</span>
+                                <span class="ml-2.5 opacity-75">(100.0%)</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 Bar -->
+                        <div class="relative flex items-center justify-between p-3.5 rounded-xl text-white font-black transition-all duration-300 shadow-md" style="background: linear-gradient(90deg, #008FA8 0%, #00A3FE 100%); width: 85%; margin: 0 auto;" id="funnel-bar-2">
+                            <div class="flex items-center space-x-2.5 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">2</span>
+                                <span>입사 서류 접수</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-2">1,200명</span>
+                                <span class="ml-2.5 text-sky-100 text-[10px]" id="funnel-ratio-2">전환 60.0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 Bar -->
+                        <div class="relative flex items-center justify-between p-3.5 rounded-xl text-white font-black transition-all duration-300 shadow-md" style="background: linear-gradient(90deg, #6366F1 0%, #818CF8 100%); width: 70%; margin: 0 auto;" id="funnel-bar-3">
+                            <div class="flex items-center space-x-2.5 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">3</span>
+                                <span>현장 실제 면접</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-3">800명</span>
+                                <span class="ml-2.5 text-indigo-100 text-[10px]" id="funnel-ratio-3">전환 66.7%</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 Bar -->
+                        <div class="relative flex items-center justify-between p-3.5 rounded-xl text-white font-black transition-all duration-300 shadow-md" style="background: linear-gradient(90deg, #A855F7 0%, #C084FC 100%); width: 55%; margin: 0 auto;" id="funnel-bar-4">
+                            <div class="flex items-center space-x-2.5 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">4</span>
+                                <span>1차 합격자</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-4">300명</span>
+                                <span class="ml-2.5 text-purple-100 text-[10px]" id="funnel-ratio-4">전환 37.5%</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 Bar -->
+                        <div class="relative flex items-center justify-between p-3.5 rounded-xl text-white font-black transition-all duration-300 shadow-md" style="background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%); width: 40%; margin: 0 auto;" id="funnel-bar-5">
+                            <div class="flex items-center space-x-2.5 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">5</span>
+                                <span>2차 실면접 응시</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-5">150명</span>
+                                <span class="ml-2.5 text-amber-100 text-[10px]" id="funnel-ratio-5">전환 50.0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 6 Bar -->
+                        <div class="relative flex items-center justify-between p-3.5 rounded-xl text-white font-black transition-all duration-300 shadow-md" style="background: linear-gradient(90deg, #10B981 0%, #34D399 100%); width: 30%; margin: 0 auto;" id="funnel-bar-6">
+                            <div class="flex items-center space-x-2.5 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">6</span>
+                                <span>최종 취업 완료</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-6">50명</span>
+                                <span class="ml-2.5 text-emerald-100 text-[10px]" id="funnel-ratio-6">전환 33.3%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculated Integration Conversion Stats -->
+                    <div class="border-t border-slate-100 pt-5 grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-center">
+                            <span class="text-[10px] text-slate-400 font-extrabold block uppercase tracking-wider">전체 통합 취업 성공률</span>
+                            <span class="text-xl font-black text-slate-800" id="stat-total-conversion">2.50%</span>
+                            <span class="text-[9px] text-slate-400 block mt-1">관심 조회 대비 최종 채용 성사 비율</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-center">
+                            <span class="text-[10px] text-slate-400 font-extrabold block uppercase tracking-wider">이력서 접수 대비 취업률</span>
+                            <span class="text-xl font-black text-ssublue" id="stat-doc-conversion">4.17%</span>
+                            <span class="text-[9px] text-slate-400 block mt-1">실 서류접수자 대비 취업 안착 통계</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Segment -->
+    <footer class="bg-ssunavy text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 border-b border-white/5 pb-5">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white/10 p-1 rounded-lg">
+                        <span class="text-white font-black tracking-widest text-xs px-1.5 uppercase font-montserrat">SSU</span>
+                    </div>
+                    <div>
+                        <p class="text-white font-bold text-xs">숭실대학교 대학일자리플러스사업단 진로취업팀</p>
+                        <p class="text-[10px] text-slate-500">진로를 설계하고, 취업의 기회를 만나다!</p>
+                    </div>
+                </div>
+                <div class="text-[10px] text-slate-500 text-center md:text-right">
+                    <p>서울시 동작구 상도로 369 숭실대학교 학생회관 501호</p>
+                    <p>대표전화: 02-820-0072 (대학일자리플러스센터)</p>
+                </div>
+            </div>
+            <p class="text-[10px] text-slate-600 text-center md:text-left">
+                © 2026 SOONGSIL UNIVERSITY. ALL RIGHTS RESERVED.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom Interactive Core Logics -->
+    <script>
+        // Tab system logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-ssublue', 'border-b-2', 'border-ssublue');
+                btn.classList.add('text-slate-500', 'hover:text-ssublue');
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-slate-500', 'hover:text-ssublue');
+            activeBtn.classList.add('text-ssublue', 'border-b-2', 'border-ssublue');
+        }
+
+        // Stepper description details storage matching Soongsil RFP
+        const stepDetails = {
+            1: {
+                title: "채용기업 안내 및 세부 근로조건 공시",
+                time: "D-15 ~ D-7",
+                bg: "bg-ssublue",
+                desc: "본교 대학일자리플러스사업단 진로취업팀의 협력 인프라를 동원하여, 숭실대 친화기업 및 우수 대기업·중견기업 60개사의 채용 직무(JD), 급여 수준, 복리후생 요건을 발굴하여 공시합니다.",
+                tasks: [
+                    "참여 기업 60개사 채용조건 정밀 수집 및 직무분류 테이블화 작업",
+                    "SSU-PATH 마일리지 예약 시스템 연계 공고 제작 및 배포",
+                    "저학년 진로 학정을 위한 직무 카테고리별 안내 자료 공고 등록"
+                ],
+                risk: "단순 탐색용 방문 학생만 누적되어 현장 실제 매칭 성공 건수 저하 리스크",
+                solution: "관심 직무 및 채용급여 요건의 선제적 오픈과 타겟 컨설팅 연동"
+            },
+            2: {
+                title: "역량 중심 공통 입사서류 제출",
+                time: "D-7 ~ D-3",
+                bg: "bg-blue-400",
+                desc: "인사담당자들이 일관되게 고역량을 검증할 수 있도록, 숭실대학교 역량 중심 공통 입사지원서(이력서 및 자기소개서) 양식을 배포하고 수집합니다.",
+                tasks: [
+                    "개인정보 수집·이용 및 기업담당자 제3자 제공 동의 온라인 양식 징구",
+                    "공통 입사 서식 활용 작성 지원 가이드 제공",
+                    "IT·SW 기술직군 학생들의 소스코드(GitHub, 포트폴리오) 전용 업로드 시스템 별도 가동"
+                ],
+                risk: "기재 부실 및 불성실 입력 서류의 과다 접수로 서류 탈락율 급증 리스크",
+                solution: "온라인 AI 자소서 교정 및 이력서 사전 진단 피드백 서비스 상시 적용"
+            },
+            3: {
+                title: "제출 서류 기업담당자 사전 전달 (Pre-Screening)",
+                time: "D-3 ~ D-1",
+                bg: "bg-indigo-500",
+                desc: "박람회 현장 채용상담의 실질적인 매칭율을 제고하기 위해, 접수 완료된 이력서 데이터를 보안 가이드라인에 따라 각 참여 기업 담당자에게 사전에 전송합니다.",
+                tasks: [
+                    "각 참여 기업 보안 드라이브 이메일 정밀 매칭 리스트 전송",
+                    "인사관리 및 채용 실무 3년 이상 재직 검증 필한 담당자 사전 대면 검토 지원",
+                    "현장 1:1 상담 예약 시간표 구성 및 학생별 매칭 인덱싱 배포"
+                ],
+                risk: "면접 예약자의 당일 불참(No-Show)에 따른 시간 지연 및 기업 평판 하락 리스크",
+                solution: "사전 매칭 확정 학생 대상 당일 안내 알림톡 3회 발송 및 불참 시 마일리지 제한 고지"
+            },
+            4: {
+                title: "박람회 1:1 현장 실전 면접",
+                time: "D-Day ~ D+7",
+                bg: "bg-purple-500",
+                desc: "잡페어 오프라인 현장 부스(상상관/교내 주요 행사장)에서 실질 채용을 위한 일대일 실무진 현장 면접을 진행하고 평가 데이터를 수집합니다.",
+                tasks: [
+                    "오프라인 채용관 내 부스 가동상태 실시간 관제 및 안전 위생 가이드 감독",
+                    "종료 직후 인사담당자 작성 1차 실시간 평가 피드백 표 수거 및 DB 가공",
+                    "만족도 조사 전산 완료 시 SSU-PATH 마일리지 15점 적립 가상 예약 실행"
+                ],
+                risk: "채용 결과 수집 지연으로 인한 구직 학생의 피드백 불만 및 타사 조기 이탈 리스크",
+                solution: "현장 일일 마감 전산화 취합 및 결과 분석 일주일 이내 알림톡 즉시 발송"
+            },
+            5: {
+                title: "2차 최종 전형 연계 및 조율",
+                time: "D+7 ~ D+20",
+                bg: "bg-amber-500",
+                desc: "1차 현장 면접 합격 청년들을 대상으로, 개별 기업 본사의 최종 전형(임원 면접, 기술 면접 등) 일정 및 장소를 조율하고 중개 관리를 제공합니다.",
+                tasks: [
+                    "교내 화상 면접존 및 일대일 역량 피드백 집중 컨설팅 공간 학생 대여 지원",
+                    "기업 실무팀과 구직자 간 일정 충돌 시 비대면 화상 대안 전형 일정 조율",
+                    "2차 최종 면접 대비용 숭실대 전담 잡매칭 코칭 프로그램 수시 제공"
+                ],
+                risk: "1차 합격 후 대기 중인 학생들의 전형 포기 및 응시 탈락율 증가 리스크",
+                solution: "면접 교통비 등 취업 지원 혜택 마련 및 모의 면접 실전 밀착 보강"
+            },
+            6: {
+                title: "최종 합격 통보 및 SSU-PATH 마일리지 사후 연계",
+                time: "D+20 ~ D+30",
+                bg: "bg-emerald-500",
+                desc: "최종 선발 완료된 인원의 채용 데이터를 확정 갱신하고, SSU-PATH 마일리지를 전산에 최종 반영하며 장기 이력 관리를 준비합니다.",
+                tasks: [
+                    "최종 채용 완료 통계 확보 및 숭실대 대학일자리플러스사업단 성과보고서 작성",
+                    "전산 완료 학생 대상 가상 선적립된 SSU-PATH 마일리지 15점 최종 연동 적립 완료",
+                    "아쉽게 불합격한 미선발 인력 Pool 대상 상시 전담 매칭 알선 서비스 즉시 이관"
+                ],
+                risk: "최종 취업 처리 이후 단기 퇴사 등 조기 이탈에 따른 고용유지율 소실 우려",
+                solution: "전산 완료 후 6개월 단위 유지 취업 여부 정기적 안부 모니터링 시스템 수립"
+            }
+        };
+
+        // Render details on specific step click
+        function selectStep(stepNum) {
+            // Reset active style for all step cards
+            document.querySelectorAll('.step-card').forEach((card) => {
+                card.classList.remove('border-2', 'border-ssublue', 'shadow-md');
+                card.classList.add('border-slate-200');
+                
+                // Reset step badge colors
+                const badge = card.querySelector('.absolute');
+                badge.classList.remove('bg-ssublue', 'text-white');
+                badge.classList.add('bg-slate-300', 'text-slate-600');
+            });
+
+            // Highlight selected card
+            const selectedCard = document.getElementById(`step-card-${stepNum}`);
+            selectedCard.classList.remove('border-slate-200');
+            selectedCard.classList.add('border-2', 'border-ssublue', 'shadow-md');
+            
+            const selectedBadge = selectedCard.querySelector('.absolute');
+            selectedBadge.classList.remove('bg-slate-300', 'text-slate-600');
+            selectedBadge.classList.add('bg-ssublue', 'text-white');
+
+            // Set content in detail view
+            const data = stepDetails[stepNum];
+            let tasksHtml = '';
+            data.tasks.forEach(task => {
+                tasksHtml += `<li>${task}</li>`;
+            });
+
+            document.getElementById('step-details-content').innerHTML = `
+                <div class="flex flex-col lg:flex-row gap-8 animate-fade-in">
+                    <div class="flex-1 space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="${data.bg} text-white text-xs font-black px-3 py-1.5 rounded-lg shadow-sm">STEP 0${stepNum}</span>
+                            <h3 class="text-xl font-black text-slate-800">${data.title}</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed">${data.desc}</p>
+                        <div class="bg-ssulight rounded-2xl p-5 border border-blue-100/50">
+                            <h4 class="font-black text-xs text-ssublue uppercase tracking-wider mb-2.5 flex items-center gap-1">
+                                <i class="fa-solid fa-square-check"></i>
+                                <span>주요 업무 추진 과업 및 프로세스 통제 사항</span>
+                            </h4>
+                            <ul class="text-xs text-slate-600 space-y-2 list-disc pl-5 leading-normal">
+                                ${tasksHtml}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-80 bg-slate-50 p-6 rounded-2xl border border-slate-100 space-y-4 shrink-0">
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest font-montserrat">Risk Control</div>
+                        <div class="space-y-3">
+                            <div class="bg-rose-50 border-l-4 border-rose-500 p-3 text-xs rounded-r-lg">
+                                <span class="font-black text-rose-800 block">발생 리스크</span>
+                                <span class="text-rose-700 leading-normal block mt-1">${data.risk}</span>
+                            </div>
+                            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 text-xs rounded-r-lg">
+                                <span class="font-black text-emerald-800 block">진로취업팀 보완책</span>
+                                <span class="text-emerald-700 leading-normal block mt-1">${data.solution}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Performance Funnel live adjustment & bounding rule checks
+        function updateFunnel() {
+            // Capture slider numeric inputs
+            let s1 = parseInt(document.getElementById('input-step-1').value);
+            let s2 = parseInt(document.getElementById('input-step-2').value);
+            let s3 = parseInt(document.getElementById('input-step-3').value);
+            let s4 = parseInt(document.getElementById('input-step-4').value);
+            let s5 = parseInt(document.getElementById('input-step-5').value);
+            let s6 = parseInt(document.getElementById('input-step-6').value);
+
+            // Bounding constraints: Lower-tier must not exceed direct upper-tier values
+            if (s2 > s1) { s2 = s1; document.getElementById('input-step-2').value = s2; }
+            if (s3 > s2) { s3 = s2; document.getElementById('input-step-3').value = s3; }
+            if (s4 > s3) { s4 = s3; document.getElementById('input-step-4').value = s4; }
+            if (s5 > s4) { s5 = s4; document.getElementById('input-step-5').value = s5; }
+            if (s6 > s5) { s6 = s5; document.getElementById('input-step-6').value = s6; }
+
+            // Render updated text displays
+            document.getElementById('val-disp-1').innerText = `${s1.toLocaleString()}명`;
+            document.getElementById('val-disp-2').innerText = `${s2.toLocaleString()}명`;
+            document.getElementById('val-disp-3').innerText = `${s3.toLocaleString()}명`;
+            document.getElementById('val-disp-4').innerText = `${s4.toLocaleString()}명`;
+            document.getElementById('val-disp-5').innerText = `${s5.toLocaleString()}명`;
+            document.getElementById('val-disp-6').innerText = `${s6.toLocaleString()}명`;
+
+            // Display funnel inner values
+            document.getElementById('funnel-val-1').innerText = `${s1.toLocaleString()}명`;
+            document.getElementById('funnel-val-2').innerText = `${s2.toLocaleString()}명`;
+            document.getElementById('funnel-val-3').innerText = `${s3.toLocaleString()}명`;
+            document.getElementById('funnel-val-4').innerText = `${s4.toLocaleString()}명`;
+            document.getElementById('funnel-val-5').innerText = `${s5.toLocaleString()}명`;
+            document.getElementById('funnel-val-6').innerText = `${s6.toLocaleString()}명`;
+
+            // Compute conversion metrics (step-to-step)
+            const r2 = ((s2 / s1) * 100).toFixed(1);
+            const r3 = ((s3 / s2) * 100).toFixed(1);
+            const r4 = ((s4 / s3) * 100).toFixed(1);
+            const r5 = ((s5 / s4) * 100).toFixed(1);
+            const r6 = ((s6 / s5) * 100).toFixed(1);
+
+            document.getElementById('funnel-ratio-2').innerText = `전환 ${r2}%`;
+            document.getElementById('funnel-ratio-3').innerText = `전환 ${r3}%`;
+            document.getElementById('funnel-ratio-4').innerText = `전환 ${r4}%`;
+            document.getElementById('funnel-ratio-5').innerText = `전환 ${r5}%`;
+            document.getElementById('funnel-ratio-6').innerText = `전환 ${r6}%`;
+
+            // Compute total conversion stats
+            const totalConversion = ((s6 / s1) * 100).toFixed(2);
+            const docConversion = ((s6 / s2) * 100).toFixed(2);
+
+            document.getElementById('stat-total-conversion').innerText = `${totalConversion}%`;
+            document.getElementById('stat-doc-conversion').innerText = `${docConversion}%`;
+
+            // Update visual funnel sizes relative to step 1 (representing maximum width 100%)
+            const w2 = Math.max(30, (s2 / s1) * 100);
+            const w3 = Math.max(30, (s3 / s1) * 100);
+            const w4 = Math.max(30, (s4 / s1) * 100);
+            const w5 = Math.max(30, (s5 / s1) * 100);
+            const w6 = Math.max(30, (s6 / s1) * 100);
+
+            document.getElementById('funnel-bar-2').style.width = `${w2}%`;
+            document.getElementById('funnel-bar-3').style.width = `${w3}%`;
+            document.getElementById('funnel-bar-4').style.width = `${w4}%`;
+            document.getElementById('funnel-bar-5').style.width = `${w5}%`;
+            document.getElementById('funnel-bar-6').style.width = `${w6}%`;
+
+            // Goal metrics criteria: Target hires 10+
+            const statusBadge = document.getElementById('status-badge');
+            if (s6 >= 10) {
+                statusBadge.innerText = `목표 완수 (우수)`;
+                statusBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full shadow-sm bg-emerald-50 text-emerald-700 border border-emerald-200";
+            } else if (s6 >= 5) {
+                statusBadge.innerText = `목표 도달 근접`;
+                statusBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full shadow-sm bg-amber-50 text-amber-700 border border-amber-200";
+            } else {
+                statusBadge.innerText = `최종 취업 목표 미달`;
+                statusBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full shadow-sm bg-rose-50 text-rose-700 border border-rose-200 animate-pulse";
+            }
+        }
+
+        function resetFunnelDefault() {
+            document.getElementById('input-step-1').value = 2000;
+            document.getElementById('input-step-2').value = 1200;
+            document.getElementById('input-step-3').value = 800;
+            document.getElementById('input-step-4').value = 300;
+            document.getElementById('input-step-5').value = 150;
+            document.getElementById('input-step-6').value = 50;
+            updateFunnel();
+        }
+
+        // Initialize state variables on page load
+        window.onload = function() {
+            selectStep(1);
+            updateFunnel();
+        };
+    </script>
+</body>
+</html>
